@@ -2,7 +2,8 @@ package circus;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import circus.animal.Elephant;
+
+import circus.stuff.Cage;
 import circus.stuff.Equipment;
 import circus.stuff.Cannon;
 import circus.stuff.Ladder;
@@ -11,7 +12,7 @@ import circus.animal.Animal;
 import circus.animal.Duck;
 import circus.animal.Parrot;
 import circus.animal.Tiger;
-
+import circus.animal.Elephant;
 
 public class Circus {
     private static Animal[] animals = {
@@ -45,24 +46,11 @@ public class Circus {
         return total;
     }
 
+
     public static void main(String[] args) {
-//        System.out.println("Number of animals in circus: " + animals.length);
-//
-//        for (Animal a: animals) {
-//            System.out.println(a);
-//        }
-
-        //animals[3] = new Elephant("Strong one");
-//        System.out.println("Number of animals in circus: " + animals.length);
-//
-//        for (Animal a: animals) {
-//            System.out.println(a);
-//        }
-
         ArrayList<Animal> animalArrayList = new ArrayList<>(Arrays.asList(animals));
         animalArrayList.add(new Elephant("Strong one"));
 
-//        paintAllAnimals(animalArrayList);
         printNumberOfAnimals(animalArrayList);
 
         animalArrayList.add(new Duck("Andy"));
@@ -74,7 +62,6 @@ public class Circus {
         System.out.println("Pos of Shar Khan in arrayList: " +
                 animalArrayList.indexOf(sherKhan));
 
-//        printNumberOfAnimals(animalArrayList);
         System.out.println("Before sorting");
         printAllAnimals(animalArrayList);
 
@@ -86,9 +73,20 @@ public class Circus {
         Animal candidate = findAnimal(animalArrayList, "Polly");
         System.out.println("Polly is at index: " + animalArrayList.indexOf(candidate));
 
-//        makeAnimalsTalk();
-//        System.out.println("Total value of animals " + calculateAssetValue(animals));
-//        System.out.println("Total value of equipments " + calculateAssetValue(equipments));
+        Cage<Duck> duckCage = new Cage<>();
+        Duck duck = new Duck("Louie");
+        duckCage.lockUp(duck);
+        Parrot parrot = new Parrot("Blu");
+        Cage<Parrot> parrotCage = new Cage<>();
+        parrotCage.lockUp(parrot);
+
+        ArrayList<Cage> cages = new ArrayList<>();
+        cages.add(duckCage);
+        cages.add(parrotCage);
+
+        for(Cage c: cages) {
+            c.release();
+        }
     }
 
     private static void printAllAnimals(ArrayList<Animal> animalArrayList) {
